@@ -13,8 +13,8 @@
   `/run-feedback` and `/run-epic` give it; `/replan-step` reads `PLAN.md` itself, and it and `/review-plan-diff` try a
   step that gives code in a fenced block in a clone before they hand it off; `/review-plan-diff` runs the generator
   and the suites one at a time; `/plan-issue` acts only on comments of the run's own login or of an owner, member or
-  collaborator; `/decompose-issue` and `/triage-issues` read the repositories and `origin` more carefully,
-  `/analyze-decision` updates the records a new one supersedes, `/run-epic` counts a release whose publication failed
-  once a later release holds its commit as published; and the Best Practices answer for `dynamic_analysis_unsafe`
-  checks for `unsafe` code, which `/best-practices` runs.
+  collaborator; `/decompose-issue` files only the stories ahead of one in a repository not created yet, `/triage-issues`
+  fetches `origin` before it judges an issue done, `/analyze-decision` updates the records a new one supersedes,
+  `/run-epic` counts a release whose publication failed once a later release holds its commit as published; and the Best
+  Practices answer for `dynamic_analysis_unsafe` checks for `unsafe` code, which `/best-practices` runs.
   ([project-template ADR-0906](docs/decisions/project-template/0906-a-shipped-skill-longer-than-one-read-is-split-into-parts-in-its-own-folder.md), [project-template ADR-0907](docs/decisions/project-template/0907-a-split-skills-files-keep-within-a-read-limit-and-a-split-proves-its-text-unchanged.md))
