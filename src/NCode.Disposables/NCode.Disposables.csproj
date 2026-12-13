@@ -2,4 +2,12 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
   </PropertyGroup>
+
+  <!-- The library uses no reflection, so the trim, single-file and native AOT analyzers report nothing, and the build
+       fails on a warning that appears (ADR-1016). IsAotCompatible implies IsTrimmable; both are named so the package
+       says it. -->
+  <PropertyGroup>
+    <IsTrimmable>true</IsTrimmable>
+    <IsAotCompatible>true</IsAotCompatible>
+  </PropertyGroup>
 </Project>
