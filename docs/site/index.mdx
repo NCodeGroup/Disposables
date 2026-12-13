@@ -91,6 +91,8 @@ Three resources go into one collection, and one `Dispose` releases all of them.
 
 - One assembly, `NCode.Disposables`, with every type in the namespace `NCode.Disposables`. It has no dependencies,
   performs no I/O, starts no threads and keeps no mutable static state.
+- Trim and native AOT compatible: an application that publishes with `PublishTrimmed` or `PublishAot` gets no trim
+  or AOT warning from it, as the [quick start](/start/quick-start/#trimming-and-native-aot) says.
 - The target framework is the one the project file declares, which the badge shows and
   [nuget.org](https://www.nuget.org/packages/NCode.Disposables#supportedframeworks-body-tab) lists.
 - Every C# sample on this site is a test the pull request build compiles and runs.
