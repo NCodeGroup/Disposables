@@ -17,6 +17,9 @@ maintainers say whether it fits.
   ([ADR-0131](docs/decisions/project-template/0131-public-api-is-tracked-and-evolves-compatibly.md),
   [ADR-0147](docs/decisions/project-template/0147-packages-are-validated-against-the-last-published-package.md)); a
   member is removed only in a major release, after a minor release marks it obsolete.
+- **Trimming and native AOT.** Keep the library trim and native AOT compatible: the analyzers check every build, and a
+  smoke application published with `PublishAot` runs in CI
+  ([ADR-1016](docs/decisions/1016-the-package-is-trim-and-native-aot-compatible-checked-by-a-published-smoke-application.md)).
 - **Documentation site.** Keep [disposables.ncode.io](https://disposables.ncode.io/) in step with the code: a page
   changes in the same pull request as the behavior it describes, and every sample on it is a test
   ([ADR-1010](docs/decisions/1010-site-samples-are-compiled-tests-in-a-project-of-their-own-included-by-key-when-the-site-is-built.md)).

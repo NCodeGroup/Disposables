@@ -141,6 +141,8 @@ lock scopes, `OperationCanceledException`, for developers.
   ([ADR-1005](decisions/1005-disposables-are-concrete-sealed-types-that-report-their-disposal-status.md)).
 - Value disposables and lock scopes are non-idempotent structs
   ([ADR-1006](decisions/1006-value-disposables-and-lock-scopes-are-non-idempotent-structs.md)).
+- The package is trim and native AOT compatible, and a smoke application published with `PublishAot` shows it in CI
+  ([ADR-1016](decisions/1016-the-package-is-trim-and-native-aot-compatible-checked-by-a-published-smoke-application.md)).
 - Warnings are errors ([ADR-0100](decisions/project-template/0100-warnings-are-errors-in-every-project.md)), and
   disallowed APIs are banned at build time
   ([ADR-0102](decisions/project-template/0102-disallowed-apis-are-banned-at-build-time.md)).
