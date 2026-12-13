@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="src/NCode.Disposables/NCode.Disposables.csproj" />
+  <Project Path="tests/NCode.Disposables.AotSmoke/NCode.Disposables.AotSmoke.csproj" />
   <Project Path="tests/NCode.Disposables.Tests/NCode.Disposables.Tests.csproj" />
   <Project Path="tests/NCode.Disposables.Site.Tests/NCode.Disposables.Site.Tests.csproj" />
 </Solution>
