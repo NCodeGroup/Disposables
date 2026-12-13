@@ -9,7 +9,12 @@ namespace NCode.Disposables.AotSmoke;
 internal static class AsyncChecks
 {
     public static (string Name, Func<ValueTask> Run)[] All { get; } =
-    [("AsyncAction", AsyncActionRunsOnce)];
+    [
+        ("AsyncAction", AsyncActionRunsOnce),
+        ("AsyncCollection", AsyncCollectionDisposesInReverseOrder),
+        ("AsyncSharedReference", AsyncSharedReferenceReleasesWithTheLastLease),
+        ("SemaphoreLockAsync", SemaphoreLockAsyncReleasesOnDispose),
+    ];
 
     private static async ValueTask AsyncActionRunsOnce()
     {
@@ -20,5 +25,52 @@ internal static class AsyncChecks
         await disposable.DisposeAsync();
 
         Check.Expect(count == 1, "the action runs on the first call only");
+    }
+
+    private static async ValueTask AsyncCollectionDisposesInReverseOrder()
+    {
+        List<int> log = [];
+
+        await using (var collection = AsyncDisposable.Collection())
+        {
+            collection.Add(AsyncDisposable.Create(() => log.Add(1)));
+            collection.Add(AsyncDisposable.Create(() => log.Add(2)));
+        }
+
+        Check.Expect(log is [2, 1], "the last item added is disposed first");
+    }
+
+    private static async ValueTask AsyncSharedReferenceReleasesWithTheLastLease()
+    {
+        var released = 0;
+        var first = AsyncDisposable.Shared("value", _ =>
+        {
+            released++;
+            return ValueTask.CompletedTask;
+        });
+        var second = first.AddReference();
+
+        await first.DisposeAsync();
+
+        Check.Expect(
+            released == 0 && second.Value == "value",
+            "a lease remains, so the value stays"
+        );
+
+        await second.DisposeAsync();
+
+        Check.Expect(released == 1, "the last lease releases the value");
+    }
+
+    private static async ValueTask SemaphoreLockAsyncReleasesOnDispose()
+    {
+        using var semaphore = new SemaphoreSlim(1);
+
+        using (await semaphore.LockAsync())
+        {
+            Check.Expect(semaphore.CurrentCount == 0, "the lock holds the semaphore");
+        }
+
+        Check.Expect(semaphore.CurrentCount == 1, "dispose releases the semaphore");
     }
 }
