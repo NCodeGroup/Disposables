@@ -5,14 +5,36 @@ description: "Every disposable side by side: whether it is safe to dispose twice
 
 import BehaviorMatrix from '@site/components/BehaviorMatrix.astro';
 
-The matrix below and [Which disposable?](/start/which-disposable/) are drawn from one data file, so they agree. Each name links its card on that page.
+The cards below and [Which disposable?](/start/which-disposable/) are drawn from one data file, so they agree, and they use the same groups. Each name links its card on that page. [Terms](/reference/terms/) says what the words mean.
 
-<BehaviorMatrix />
-
-## Reading the matrix
+## How to read a card
 
 - *Safe to dispose twice:* a second `Dispose` does nothing. [Once, or on every call](/concepts/once-or-every-time/) explains the types that run their action again.
 - *Reports `IsDisposed`:* it implements `IDisposalStatus`.
 - *Allocation-free:* a struct, or one shared instance.
 - *Sync and async forms:* `Disposable` and `AsyncDisposable` both create it.
 - *Disposes a late resource:* a resource handed to it after disposal is disposed at once, and "Does not apply" marks a type that is handed no resource. [Disposal status and late resources](/concepts/disposal-status/) explains the rule.
+
+## Runs code
+
+<BehaviorMatrix kind="Runs code" />
+
+## Holds resources
+
+<BehaviorMatrix kind="Holds resources" />
+
+## Shares a resource
+
+<BehaviorMatrix kind="Shares a resource" />
+
+## Releases or cancels
+
+<BehaviorMatrix kind="Releases or cancels" />
+
+## Stands in
+
+<BehaviorMatrix kind="Stands in" />
+
+## Bridges sync and async
+
+<BehaviorMatrix kind="Bridges sync and async" />

@@ -24,15 +24,25 @@
     {
       "label": "Guides",
       "items": [
-        { "slug": "guides/run-code-on-dispose", "label": "Run code on dispose" },
-        { "slug": "guides/dispose-many-resources", "label": "Dispose many together" },
-        { "slug": "guides/hold-a-changing-resource", "label": "Hold a changing resource" },
-        { "slug": "guides/hand-on-ownership", "label": "Hand on ownership" },
-        { "slug": "guides/share-a-resource", "label": "Share through leases" },
-        { "slug": "guides/cancel-on-dispose", "label": "Cancel on dispose" },
-        { "slug": "guides/scope-a-lock", "label": "Scope a lock" },
-        { "slug": "guides/dispose-on-a-context", "label": "Dispose on a context" },
-        { "slug": "guides/bridge-sync-and-async", "label": "Bridge sync and async" }
+        {
+          "label": "Your own code",
+          "items": [
+            { "slug": "guides/run-code-on-dispose", "label": "Run code on dispose" },
+            { "slug": "guides/cancel-on-dispose", "label": "Cancel on dispose" },
+            { "slug": "guides/scope-a-lock", "label": "Scope a lock" }
+          ]
+        },
+        {
+          "label": "Resources you hold",
+          "items": [
+            { "slug": "guides/dispose-many-resources", "label": "Dispose many together" },
+            { "slug": "guides/hold-a-changing-resource", "label": "Hold a changing resource" },
+            { "slug": "guides/hand-on-ownership", "label": "Hand on ownership" },
+            { "slug": "guides/share-a-resource", "label": "Share through leases" },
+            { "slug": "guides/dispose-on-a-context", "label": "Dispose on a context" },
+            { "slug": "guides/bridge-sync-and-async", "label": "Bridge sync and async" }
+          ]
+        }
       ]
     },
     {
@@ -43,7 +53,7 @@
         "concepts/sync-and-async"
       ]
     },
-    { "label": "Reference", "items": ["reference/behavior", "reference/api-map"] }
+    { "label": "Reference", "items": ["reference/behavior", "reference/api-map", "reference/terms"] }
   ],
   "social": [
     { "label": "GitHub", "href": "https://github.com/NCodeGroup/Disposables" },

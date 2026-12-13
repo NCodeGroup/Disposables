@@ -14,30 +14,30 @@ Pick the disposable for what should happen when a scope ends. Answer the questio
 
 ## The same decision, as a list
 
-1. What should happen when the scope ends?
-   - Your own code runs: go to step 2.
-   - Resources you hold are disposed: go to step 3.
-   - A lock is released, or work is cancelled: go to step 5.
-   - Nothing, or only a record that it ended: go to step 6.
+1. <span id="step-1"></span>What should happen when the scope ends?
+   - Your own code runs: go to [step 2](#step-2).
+   - Resources you hold are disposed: go to [step 3](#step-3).
+   - A lock is released, or work is cancelled: go to [step 5](#step-5).
+   - Nothing, or only a record that it ended: go to [step 6](#step-6).
    - An `IDisposable` is disposed by code that only takes an `IAsyncDisposable`: [adapt to async](#adapt-to-async).
-2. How often may your code run?
+2. <span id="step-2"></span>How often may your code run?
    - Once, however often the scope is disposed: [run code once](#run-code-once).
    - On every `Dispose` call: [run code every time](#run-code-every-time).
    - On every call, in a hot path that must not allocate: [run code without allocating](#run-code-without-allocating).
-3. Which resources, and who owns them?
+3. <span id="step-3"></span>Which resources, and who owns them?
    - Several, disposed together, the last one added first: [dispose many together](#dispose-many-together).
-   - One you keep in a field and replace over time: go to step 4.
+   - One you keep in a field and replace over time: go to [step 4](#step-4).
    - One that several owners share: [share through leases](#share-through-leases).
    - One you build in steps and hand on only if every step succeeds: [hand on ownership](#hand-on-ownership).
    - One that must be disposed on a UI thread or another `SynchronizationContext`: [dispose on a context](#dispose-on-a-context).
-4. What happens to the old one when you replace it?
+4. <span id="step-4"></span>What happens to the old one when you replace it?
    - You keep it, or dispose it yourself: [replace and keep the old one](#replace-and-keep-the-old-one).
    - It is disposed: [replace and dispose the old one](#replace-and-dispose-the-old-one).
    - There is no old one: the resource arrives once, maybe after the scope began: [assign once](#assign-once).
-5. Which one?
+5. <span id="step-5"></span>Which one?
    - Release a `SemaphoreSlim` or a `ReaderWriterLockSlim`: [scope a lock](#scope-a-lock).
    - Cancel a `CancellationToken`: [cancel on dispose](#cancel-on-dispose).
-6. Which one?
+6. <span id="step-6"></span>Which one?
    - Nothing, because a method must return a disposable anyway: [do nothing](#do-nothing).
    - A record that the scope ended, to read later: [record disposal](#record-disposal).
 

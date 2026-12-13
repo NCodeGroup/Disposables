@@ -56,3 +56,9 @@ Disposing a scope twice releases the lock twice, and a `SemaphoreSlim(1, 1)` thr
   - *Write instead:* `await semaphore.LockAsync()`.
 
 </Pitfalls>
+
+## Related
+
+- [Behavior of the types that release or cancel](/reference/behavior/#releases-or-cancels) shows a lock scope beside cancellation.
+- [Once, or on every call](/concepts/once-or-every-time/#structs-run-it-on-every-dispose) explains why a struct runs again on every dispose.
+- [Extensions](/reference/api-map/#extensions) in the API map lists every signature.
