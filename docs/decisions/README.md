@@ -80,3 +80,4 @@ override in `AGENTS.md`.
 | [1013](1013-the-documentation-site-is-served-at-disposables-ncode-io.md) | The documentation site is served at disposables.ncode.io | Accepted |
 | [1014](1014-codeql-runs-through-a-workflow-of-the-repositorys-own-so-it-analyzes-pull-requests-from-forks.md) | CodeQL runs through a workflow of the repository's own, so it analyzes pull requests from forks | Accepted |
 | [1015](1015-site-samples-are-kept-out-of-code-coverage-by-their-projects-run-settings.md) | Site samples are kept out of code coverage by their project's run settings (amends 1010) | Accepted |
+| [1016](1016-the-package-is-trim-and-native-aot-compatible-checked-by-a-published-smoke-application.md) | The package is trim and native AOT compatible, checked by a published smoke application | Accepted |
