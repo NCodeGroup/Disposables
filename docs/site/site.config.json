@@ -53,7 +53,7 @@
         "concepts/sync-and-async"
       ]
     },
-    { "label": "Reference", "items": ["reference/behavior", "reference/api-map"] }
+    { "label": "Reference", "items": ["reference/behavior", "reference/api-map", "reference/terms"] }
   ],
   "social": [
     { "label": "GitHub", "href": "https://github.com/NCodeGroup/Disposables" },

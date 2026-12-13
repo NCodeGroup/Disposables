@@ -1,0 +1,46 @@
+---
+title: Terms
+description: The words this site uses for the types and behaviors of NCode.Disposables, each with a short meaning and the page that goes further.
+---
+
+These words mean the same on every page of this site. Each entry says what the word means and links the page that goes further.
+
+## Disposal status
+
+Whether a disposable can tell you it was disposed. A disposable class that keeps disposal state implements `IDisposalStatus`, whose `IsDisposed` is true once disposal has started. A struct keeps no state and doesn't implement it. See [disposal status and late resources](/concepts/disposal-status/).
+
+## Factory
+
+A static method, such as `Disposable.Create` or `AsyncDisposable.Collection`, that returns a disposable. Where a type can behave in two ways, the factory's name says which, and no factory takes a `bool` that picks a behavior. See [the name says which](/concepts/once-or-every-time/#the-name-says-which).
+
+## Guard
+
+A disposable that owns a resource you are building and disposes it when its scope ends, unless `Release()` returned the resource first. `Release()` hands ownership to the caller. See [hand on ownership without leaking](/guides/hand-on-ownership/).
+
+## Holder
+
+A disposable that holds other resources and disposes them with it: a collection, an aggregate, a serial disposable or a single-assignment disposable. See [hold a resource that changes](/guides/hold-a-changing-resource/).
+
+## Late resource
+
+A resource handed to a holder after the holder was disposed. The holder disposes it at once, because no owner is left to dispose it, and a disposed holder reads `null`. See [a resource that arrives after disposal](/concepts/disposal-status/#a-resource-that-arrives-after-disposal).
+
+## Lease
+
+One owner's reference to a shared resource: a `SharedReferenceLease<T>`, or an `AsyncSharedReferenceLease<T>` for an asynchronous resource. The resource is disposed when the last lease is released, and a lease is a struct, so each lease is disposed exactly once. See [share a resource through leases](/guides/share-a-resource/).
+
+## Lock scope
+
+The struct that `Lock()`, `LockAsync()`, `ReadLock()`, `WriteLock()` and `UpgradeableReadLock()` return. It releases the lock when you dispose it, allocates nothing, and releases the lock again on every dispose of every copy. See [scope a lock](/guides/scope-a-lock/).
+
+## Safe to dispose twice
+
+A second `Dispose` does nothing. A class made by a plain factory is; a struct, a lease and a lock scope are not, and neither is a class made by a factory with `Repeatable` in its name, which runs again on purpose. See [once, or on every call](/concepts/once-or-every-time/).
+
+## Scope
+
+The code that a `using` or `await using` statement covers. "When a scope ends" means when `Dispose` or `DisposeAsync` runs at the end of that statement.
+
+## Value disposable
+
+A disposable that is a struct, so it allocates nothing: a `ValueDisposable<TState>` or an `AsyncValueDisposable<TState>`, from `Disposable.CreateValue` or `AsyncDisposable.CreateValue`. A copy is the same disposable, and every dispose of every copy runs its action. See [run code without allocating](/guides/run-code-on-dispose/#run-code-without-allocating).
