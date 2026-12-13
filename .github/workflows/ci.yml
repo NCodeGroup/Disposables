@@ -62,9 +62,12 @@ jobs:
         if: hashFiles('**/*.csproj', '**/*.sln', '**/*.slnx') != ''
         run: ./build/gate.ps1
       # The library is trim and native AOT compatible (ADR-1016): publish the smoke application with PublishAot and run
-      # the native binary. The publish links with the platform's clang and zlib.
+      # the native binary. The publish links with the platform's clang and zlib. The runner image's package lists can
+      # be stale, so the step refreshes them first; the install's exit code is the step's.
       - name: Install the native AOT toolchain
-        run: sudo apt-get install --yes --no-install-recommends clang zlib1g-dev
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends clang zlib1g-dev
       - name: Native AOT smoke test
         run: ./build/Test-Aot.ps1
       # A TRX file per test project, kept after a failure too, to see which test failed.
