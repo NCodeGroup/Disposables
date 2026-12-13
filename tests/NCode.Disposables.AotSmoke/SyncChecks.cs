@@ -36,10 +36,13 @@ internal static class SyncChecks
     {
         List<int> log = [];
 
+        var first = Disposable.Create(() => log.Add(1));
+        var second = Disposable.Create(() => log.Add(2));
+
         using (var collection = Disposable.Collection())
         {
-            collection.Add(Disposable.Create(() => log.Add(1)));
-            collection.Add(Disposable.Create(() => log.Add(2)));
+            collection.Add(first);
+            collection.Add(second);
         }
 
         Check.Expect(log is [2, 1], "the last item added is disposed first");
@@ -71,7 +74,8 @@ internal static class SyncChecks
     private static void GuardKeepsAReleasedResource()
     {
         var count = 0;
-        var guard = Disposable.Guard(Disposable.Create(() => count++));
+        var resource = Disposable.Create(() => count++);
+        var guard = Disposable.Guard(resource);
 
         var released = guard.Release();
         guard.Dispose();

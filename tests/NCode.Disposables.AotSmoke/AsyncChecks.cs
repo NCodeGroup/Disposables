@@ -31,10 +31,13 @@ internal static class AsyncChecks
     {
         List<int> log = [];
 
+        var first = AsyncDisposable.Create(() => log.Add(1));
+        var second = AsyncDisposable.Create(() => log.Add(2));
+
         await using (var collection = AsyncDisposable.Collection())
         {
-            collection.Add(AsyncDisposable.Create(() => log.Add(1)));
-            collection.Add(AsyncDisposable.Create(() => log.Add(2)));
+            collection.Add(first);
+            collection.Add(second);
         }
 
         Check.Expect(log is [2, 1], "the last item added is disposed first");
