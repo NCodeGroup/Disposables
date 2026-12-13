@@ -37,6 +37,8 @@ dotnet add package NCode.Disposables
 
 The package depends on no other package. Its target frameworks are the ones its `.csproj` declares; they are listed on [nuget.org's Frameworks tab](https://www.nuget.org/packages/NCode.Disposables#supportedframeworks-body-tab) and shown by the badge above. [CHANGELOG.md](CHANGELOG.md) records when a framework is added or dropped.
 
+The package is trim and native AOT compatible: its assembly is marked trimmable, the trim and AOT analyzers run on every build, and CI publishes [a smoke application](tests/NCode.Disposables.AotSmoke/Smoke.cs) with `PublishAot` and runs the native binary ([ADR-1016](docs/decisions/1016-the-package-is-trim-and-native-aot-compatible-checked-by-a-published-smoke-application.md)).
+
 ## Quick start
 
 Every type is in the `NCode.Disposables` namespace. `Disposable.Create` turns a delegate into an `IDisposable`, and `Disposable.Collection` disposes many of them together, the last one added first:
