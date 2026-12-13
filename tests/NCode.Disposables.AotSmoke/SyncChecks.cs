@@ -15,6 +15,10 @@ internal static class SyncChecks
         ("Serial", SerialDisposesThePreviousResource),
         ("SingleAssignment", SingleAssignmentDisposesTheResource),
         ("Guard", GuardKeepsAReleasedResource),
+        ("Cancellation", CancellationCancelsOnDispose),
+        ("SharedReference", SharedReferenceReleasesWithTheLastLease),
+        ("ValueDisposable", ValueDisposableRunsItsAction),
+        ("SemaphoreLock", SemaphoreLockReleasesOnDispose),
     ];
 
     private static void ActionRunsOnce()
@@ -80,5 +84,57 @@ internal static class SyncChecks
         released.Dispose();
 
         Check.Expect(count == 1, "the new owner disposes the released resource");
+    }
+
+    private static void CancellationCancelsOnDispose()
+    {
+        var cancellation = Disposable.Cancellation();
+        var token = cancellation.Token;
+
+        cancellation.Dispose();
+
+        Check.Expect(token.IsCancellationRequested, "dispose cancels the token");
+    }
+
+    private static void SharedReferenceReleasesWithTheLastLease()
+    {
+        var released = 0;
+        var first = Disposable.Shared("value", _ => released++);
+        var second = first.AddReference();
+
+        first.Dispose();
+
+        Check.Expect(
+            released == 0 && second.Value == "value",
+            "a lease remains, so the value stays"
+        );
+
+        second.Dispose();
+
+        Check.Expect(released == 1, "the last lease releases the value");
+    }
+
+    private static void ValueDisposableRunsItsAction()
+    {
+        int[] state = [0];
+
+        using (Disposable.CreateValue(static counter => counter[0]++, state))
+        {
+            Check.Expect(state[0] == 0, "the action waits for dispose");
+        }
+
+        Check.Expect(state[0] == 1, "the struct runs its action on dispose");
+    }
+
+    private static void SemaphoreLockReleasesOnDispose()
+    {
+        using var semaphore = new SemaphoreSlim(1);
+
+        using (semaphore.Lock())
+        {
+            Check.Expect(semaphore.CurrentCount == 0, "the lock holds the semaphore");
+        }
+
+        Check.Expect(semaphore.CurrentCount == 1, "dispose releases the semaphore");
     }
 }
