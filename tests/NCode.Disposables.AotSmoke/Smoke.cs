@@ -41,7 +41,7 @@ internal static class Smoke
             Console.WriteLine($"PASS {name}");
             return 0;
         }
-        catch (InvalidOperationException exception)
+        catch (CheckFailedException exception)
         {
             Console.WriteLine($"FAIL {name}: {exception.Message}");
             return 1;

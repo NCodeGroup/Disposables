@@ -14,6 +14,6 @@ internal static class Check
     public static void Expect(bool condition, string message)
     {
         if (!condition)
-            throw new InvalidOperationException(message);
+            throw new CheckFailedException(message);
     }
 }
