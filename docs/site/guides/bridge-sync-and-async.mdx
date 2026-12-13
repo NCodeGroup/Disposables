@@ -30,17 +30,7 @@ Code that disposes asynchronously takes an `IAsyncDisposable`, and a lot of exis
 
 ## Items that implement both
 
-A collection disposes each item through the interface its own disposal uses: synchronous disposal goes through `IDisposable`, and asynchronous disposal goes through `IAsyncDisposable`.
-
-```cs snippet=SiteBridgeSyncAndAsyncBothForms
-```
-
-So a synchronous collection of a stream never calls the stream's `DisposeAsync`:
-
-```cs snippet=CollectionStream
-```
-
-See [synchronous and asynchronous disposal](/concepts/sync-and-async/).
+A collection disposes each item through the interface its own disposal uses: synchronous disposal goes through `IDisposable`, and asynchronous disposal goes through `IAsyncDisposable`. So a synchronous collection of a stream never calls the stream's `DisposeAsync`. [An item that implements both](/concepts/sync-and-async/#an-item-that-implements-both) shows both forms in code.
 
 ## Pitfalls
 
@@ -56,3 +46,9 @@ See [synchronous and asynchronous disposal](/concepts/sync-and-async/).
   - *Write instead:* `AsyncDisposable.Collection(stream)` with `await using`.
 
 </Pitfalls>
+
+## Related
+
+- [Behavior of an adapter](/reference/behavior/#bridges-sync-and-async) shows what its dispose does.
+- [Synchronous and asynchronous disposal](/concepts/sync-and-async/) explains how each form of a type disposes an item that implements both interfaces.
+- [Factories](/reference/api-map/#factories) and [Cancellation, contexts and status](/reference/api-map/#cancellation-contexts-and-status) in the API map list every signature.
