@@ -41,13 +41,16 @@ Three resources go into one collection, and one `Dispose` releases all of them.
 <Card title="It does">
 
 - Run each class's cleanup once, even when several threads dispose it, unless a member named `Repeatable` asks for
-  every call.
+  every call. [Once, or on every call](/concepts/once-or-every-time/)
 - Dispose a collection's items in reverse order, every one even when one throws.
+  [Dispose many together](/guides/dispose-many-resources/)
 - Dispose a resource handed to a holder that is already disposed.
+  [Late resources](/concepts/disposal-status/),
   [ADR-1004](https://github.com/NCodeGroup/Disposables/blob/main/docs/decisions/1004-a-resource-handed-to-a-disposed-holder-is-disposed.md)
-- Share one resource through reference-counted leases.
-- Dispose a resource on its `SynchronizationContext`.
+- Share one resource through reference-counted leases. [Share through leases](/guides/share-a-resource/)
+- Dispose a resource on its `SynchronizationContext`. [Dispose on a context](/guides/dispose-on-a-context/)
 - Scope a `SemaphoreSlim` or `ReaderWriterLockSlim` lock in a struct that allocates nothing.
+  [Scope a lock](/guides/scope-a-lock/)
 
 </Card>
 <Card title="It does not">
