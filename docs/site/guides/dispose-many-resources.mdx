@@ -80,3 +80,9 @@ An item that is only `IAsyncDisposable` cannot be disposed synchronously. Here `
   - *Write instead:* `await resources.AddAsync(item)`, which disposes it.
 
 </Pitfalls>
+
+## Related
+
+- [Behavior of the types that hold resources](/reference/behavior/#holds-resources) shows the collection beside the other holders.
+- [Synchronous and asynchronous disposal](/concepts/sync-and-async/) explains how a collection disposes an item that implements both interfaces.
+- [Factories](/reference/api-map/#factories), [Holders](/reference/api-map/#holders) and [Extensions](/reference/api-map/#extensions) in the API map list every signature.

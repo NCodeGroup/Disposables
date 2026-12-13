@@ -68,3 +68,9 @@ A single-assignment disposable throws on a second assignment:
   - *Write instead:* `await current.SetDisposableAsync(next)`, which disposes it.
 
 </Pitfalls>
+
+## Related
+
+- [Behavior of the holders](/reference/behavior/#holds-resources) compares them with the other types that hold resources.
+- [Disposal status and late resources](/concepts/disposal-status/) explains what each holder does with a resource that arrives after it was disposed.
+- [Factories](/reference/api-map/#factories) and [Holders](/reference/api-map/#holders) in the API map list every signature.

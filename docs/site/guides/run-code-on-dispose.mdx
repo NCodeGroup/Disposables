@@ -80,3 +80,9 @@ A value disposable is a struct, so a copy of it runs the action again. Here the 
   - *Write instead:* `Disposable.CreateValue(static watch => watch.Stop(), stopwatch)`.
 
 </Pitfalls>
+
+## Related
+
+- [Behavior of the types that run code](/reference/behavior/#runs-code) compares them side by side.
+- [Once, or on every call](/concepts/once-or-every-time/) says which of them run again when disposed twice.
+- [Factories](/reference/api-map/#factories) and [Actions and empty disposables](/reference/api-map/#actions-and-empty-disposables) in the API map list every signature.
