@@ -27,7 +27,7 @@ A resource handed to a holder after the holder was disposed. The holder disposes
 
 ## Lease
 
-One owner's reference to a shared resource: a `SharedReferenceLease<T>`, or an `AsyncSharedReferenceLease<T>` for an asynchronous resource. The resource is disposed when the last lease is released, and a lease is a struct, so each lease is disposed exactly once. See [share a resource through leases](/guides/share-a-resource/).
+One owner's reference to a shared resource: a `SharedReferenceLease<T>`, or an `AsyncSharedReferenceLease<T>` for an asynchronous resource. The resource is disposed when the last lease is released. A lease is a struct, so it is not safe to dispose twice: every dispose of every copy releases a reference, so dispose each lease exactly once. See [share a resource through leases](/guides/share-a-resource/).
 
 ## Lock scope
 
