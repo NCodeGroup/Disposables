@@ -53,6 +53,7 @@ path.**
 
 ## References
 
-- [ADR-1012](1012-the-documentation-site-is-published-to-github-pages-from-the-default-branch.md)
+- [ADR-1012](1012-the-documentation-site-is-published-to-github-pages-from-the-default-branch.md): The documentation
+  site is published to GitHub Pages from the default branch
 - [project-template ADR-0152](project-template/0152-a-packages-project-page-is-its-documentation-site.md)
 - `.github/workflows/docs.yml`, `docs/site/site.config.json`
