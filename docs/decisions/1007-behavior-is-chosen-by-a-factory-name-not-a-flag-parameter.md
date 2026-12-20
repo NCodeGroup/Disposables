@@ -52,4 +52,5 @@ them.**
 - `src/NCode.Disposables/Disposable.cs`, `src/NCode.Disposables/AsyncDisposable.cs`,
   `src/NCode.Disposables/DisposableExtensions.cs`, `src/NCode.Disposables/AsyncDisposableExtensions.cs`
 - [#68](https://github.com/NCodeGroup/NCode.Disposables/issues/68)
-- [ADR-1005](1005-disposables-are-concrete-sealed-types-that-report-their-disposal-status.md)
+- [ADR-1005](1005-disposables-are-concrete-sealed-types-that-report-their-disposal-status.md): Disposables are concrete
+  sealed types that report their disposal status
