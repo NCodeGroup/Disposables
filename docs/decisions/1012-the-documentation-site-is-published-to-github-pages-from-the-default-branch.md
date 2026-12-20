@@ -52,7 +52,9 @@ has no generated API reference.**
 
 ## References
 
-- [ADR-1009](1009-the-documentation-site-is-narrative-guides-built-by-a-shared-toolchain-outside-this-repository.md)
-- [ADR-1013](1013-the-documentation-site-is-served-at-disposables-ncode-io.md)
+- [ADR-1009](1009-the-documentation-site-is-narrative-guides-built-by-a-shared-toolchain-outside-this-repository.md):
+  The documentation site is narrative guides, built by a shared toolchain outside this repository
+- [ADR-1013](1013-the-documentation-site-is-served-at-disposables-ncode-io.md): The documentation site is served at
+  disposables.ncode.io
 - `.github/workflows/docs.yml`, `docs/site/site.config.json`
 - [NCodeGroup/docs](https://github.com/NCodeGroup/docs): its `README.md`, sections Workflow and One-time setup

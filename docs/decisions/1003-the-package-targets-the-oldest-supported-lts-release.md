@@ -41,5 +41,7 @@ needs an API the targeted one lacks.
 
 - [.NET support policy](https://dotnet.microsoft.com/platform/support/policy/dotnet-core)
 - `src/NCode.Disposables/NCode.Disposables.csproj`, `src/NCode.Disposables/CompatibilitySuppressions.xml`
-- [ADR-0131](project-template/0131-public-api-is-tracked-and-evolves-compatibly.md)
-- [ADR-0147](project-template/0147-packages-are-validated-against-the-last-published-package.md)
+- [ADR-0131](project-template/0131-public-api-is-tracked-and-evolves-compatibly.md): A published library's public API
+  surface is tracked and evolves backward-compatibly
+- [ADR-0147](project-template/0147-packages-are-validated-against-the-last-published-package.md): Each pack is validated
+  against the last published package
