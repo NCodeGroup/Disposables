@@ -48,9 +48,9 @@
     {
       "label": "Concepts",
       "items": [
-        "concepts/disposal-status",
+        { "slug": "concepts/disposal-status", "label": "Disposal status" },
         "concepts/once-or-every-time",
-        "concepts/sync-and-async"
+        { "slug": "concepts/sync-and-async", "label": "Sync and async disposal" }
       ]
     },
     { "label": "Reference", "items": ["reference/behavior", "reference/api-map", "reference/terms"] }
