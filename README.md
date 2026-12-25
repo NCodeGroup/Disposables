@@ -25,7 +25,7 @@ Cleanup in .NET often needs more than one `using` statement: undoing a registrat
 
 This page is the full guide; nuget.org shows the shorter [package readme](src/NCode.Disposables/README.md).
 
-The [documentation site](https://disposables.ncode.io/) has a quick start, a picker that finds the type for your situation, a guide for each task, the rules behind them, a behavior reference of every disposable and an API map of every public member.
+The [documentation site](https://disposables.ncode.io/) has a quick start, a picker that finds the type for your situation, a guide for each task, the rules behind them, a behavior reference of every disposable and an API reference of every public type.
 
 Issues and discussion are welcome, and code is by invitation while the design settles, as [CONTRIBUTING.md](CONTRIBUTING.md) says.
 
