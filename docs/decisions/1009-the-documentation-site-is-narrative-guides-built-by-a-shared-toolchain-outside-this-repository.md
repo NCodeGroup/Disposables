@@ -29,9 +29,10 @@ A site generator for the guides is a Node.js project. Where its package manifest
 [NCodeGroup/docs](https://github.com/NCodeGroup/docs), and this repository holds the site's content and samples
 only.**
 
-1. The site has a landing page, a quick start, guides, concept pages and a picker at `/start/which-disposable/` and a behavior reference at `/reference/behavior/`, both drawn from
-   `docs/site/_components/data/disposables.json`, so the two cannot disagree. Its API reference at `/reference/api/` is generated from the package's XML documentation
-   (NCodeGroup/docs ADR-1044), which replaced a hand-written API map.
+1. The site has a landing page, a quick start, guides, concept pages, a picker at `/start/which-disposable/` and a
+   behavior reference at `/reference/behavior/`, both drawn from `docs/site/_components/data/disposables.json`, so the
+   two cannot disagree. Its API reference at `/reference/api/` is generated from the package's XML documentation
+   (NCodeGroup/docs ADR-1044).
 2. Every guide has a `## Pitfalls` section, which `requiredHeadings` in `site.config.json` requires.
 3. The toolchain repository holds everything that builds a site: the Starlight project, the theme, the plugins, the
    package manifest and its lockfile, and the reusable workflow that builds and publishes a library's site. Its
