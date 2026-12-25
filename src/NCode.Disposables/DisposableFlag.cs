@@ -10,6 +10,7 @@ namespace NCode.Disposables;
 /// Thread-safety: <see cref="IsDisposed"/> and <see cref="Dispose"/> use volatile memory access,
 /// so they can be called concurrently from multiple threads.
 /// </remarks>
+/// <seealso href="/concepts/disposal-status/"/>
 public sealed class DisposableFlag : IDisposable, IDisposalStatus
 {
     /// <summary>

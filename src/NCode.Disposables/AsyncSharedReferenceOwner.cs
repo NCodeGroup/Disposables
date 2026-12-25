@@ -21,6 +21,7 @@ namespace NCode.Disposables;
 /// All operations are thread-safe using lock-free atomic operations.
 /// </para>
 /// </remarks>
+/// <seealso href="/guides/share-a-resource/"/>
 public interface IAsyncSharedReferenceOwner<T>
 {
     /// <summary>
@@ -94,6 +95,7 @@ public interface IAsyncSharedReferenceOwner<T>
 /// All reference counting operations use lock-free spin-wait patterns for thread-safety and performance.
 /// </para>
 /// </remarks>
+/// <seealso href="/guides/share-a-resource/"/>
 public sealed class AsyncSharedReferenceOwner<T>(T value, Func<T, ValueTask> onRelease)
     : IAsyncSharedReferenceOwner<T>
 {

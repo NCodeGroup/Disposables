@@ -9,6 +9,7 @@ namespace NCode.Disposables;
 /// Provides extension methods for <see cref="IAsyncDisposable"/> instances and collections
 /// containing disposable items.
 /// </summary>
+/// <seealso href="/guides/dispose-many-resources/"/>
 public static class AsyncDisposableExtensions
 {
     /// <param name="value">The underlying resource to be shared.</param>

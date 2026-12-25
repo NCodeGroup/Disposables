@@ -25,6 +25,7 @@ namespace NCode.Disposables;
 /// aggregate has been disposed it disposes the value it is given instead of throwing.
 /// </para>
 /// </remarks>
+/// <seealso href="/guides/hold-a-changing-resource/"/>
 public sealed class AsyncDisposableAggregate : IAsyncDisposable, IDisposalStatus
 {
     private static readonly IAsyncDisposable Sentinel = new AsyncDisposableEmpty();

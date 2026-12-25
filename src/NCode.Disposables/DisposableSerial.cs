@@ -21,6 +21,7 @@ namespace NCode.Disposables;
 /// <see langword="null"/> and the setter disposes the value it is given.
 /// </para>
 /// </remarks>
+/// <seealso href="/guides/hold-a-changing-resource/"/>
 public sealed class DisposableSerial : IDisposable, IDisposalStatus
 {
     /// <summary>

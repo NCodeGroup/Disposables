@@ -27,12 +27,13 @@ namespace NCode.Disposables;
 /// <para>
 /// Use <see cref="IsActive"/> to check if a lease is valid before accessing the shared resource.
 /// </para>
-/// </remarks>
-/// <remarks>
-/// Initializes a new instance of the <see cref="SharedReferenceLease{T}"/> struct
+/// <para>
+/// The primary constructor initializes a new instance of the <see cref="SharedReferenceLease{T}"/> struct
 /// with the specified owner.
+/// </para>
 /// </remarks>
 /// <param name="owner">The <see cref="ISharedReferenceOwner{T}"/> instance that owns the shared reference.</param>
+/// <seealso href="/guides/share-a-resource/"/>
 public readonly struct SharedReferenceLease<T>(ISharedReferenceOwner<T> owner) : IDisposable
 {
     internal readonly ISharedReferenceOwner<T>? OwnerOrNull = owner;

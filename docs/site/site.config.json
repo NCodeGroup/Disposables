@@ -12,6 +12,9 @@
   "site": {
     "url": "https://disposables.ncode.io"
   },
+  "apiReference": {
+    "projects": ["src/NCode.Disposables/NCode.Disposables.csproj"]
+  },
   "sidebar": [
     {
       "label": "Start",
@@ -53,7 +56,7 @@
         { "slug": "concepts/sync-and-async", "label": "Sync and async disposal" }
       ]
     },
-    { "label": "Reference", "items": ["reference/behavior", "reference/api-map", "reference/terms"] }
+    { "label": "Reference", "items": ["reference/behavior", "reference/terms"] }
   ],
   "social": [
     { "label": "GitHub", "href": "https://github.com/NCodeGroup/Disposables" },

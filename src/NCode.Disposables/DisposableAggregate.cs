@@ -21,6 +21,7 @@ namespace NCode.Disposables;
 /// Setting the <see cref="Disposable"/> property does not automatically dispose the previous instance.
 /// </para>
 /// </remarks>
+/// <seealso href="/guides/hold-a-changing-resource/"/>
 public sealed class DisposableAggregate : IDisposable, IDisposalStatus
 {
     private static readonly IDisposable Sentinel = new DisposableEmpty();

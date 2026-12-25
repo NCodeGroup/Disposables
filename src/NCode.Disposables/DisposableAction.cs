@@ -24,6 +24,7 @@ namespace NCode.Disposables;
 /// </remarks>
 /// <param name="action">The delegate to invoke when <see cref="Dispose"/> is called.</param>
 /// <exception cref="ArgumentNullException"><paramref name="action"/> is <see langword="null"/>.</exception>
+/// <seealso href="/guides/run-code-on-dispose/"/>
 public sealed class DisposableAction(Action action) : IDisposable, IDisposalStatus
 {
     private Action? _action = action ?? throw new ArgumentNullException(nameof(action));

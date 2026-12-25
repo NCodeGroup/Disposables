@@ -26,6 +26,7 @@ namespace NCode.Disposables;
 /// Thread-safety: Concurrent calls to <see cref="DisposeAsync"/> are handled safely using atomic operations.
 /// </para>
 /// </remarks>
+/// <seealso href="/guides/cancel-on-dispose/"/>
 public sealed class AsyncDisposableCancellation : IAsyncDisposable, IDisposalStatus
 {
     /// <summary>
