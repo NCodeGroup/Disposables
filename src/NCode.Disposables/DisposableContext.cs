@@ -25,6 +25,7 @@ namespace NCode.Disposables;
 /// <param name="context">The <see cref="SynchronizationContext"/> used to invoke the disposal operation.</param>
 /// <exception cref="ArgumentNullException"><paramref name="disposable"/> is <see langword="null"/>.</exception>
 /// <exception cref="ArgumentNullException"><paramref name="context"/> is <see langword="null"/>.</exception>
+/// <seealso href="/guides/dispose-on-a-context/"/>
 public sealed class DisposableContext(IDisposable disposable, SynchronizationContext context)
     : IDisposable,
         IDisposalStatus

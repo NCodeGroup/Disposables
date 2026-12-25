@@ -6,6 +6,7 @@ namespace NCode.Disposables;
 /// <summary>
 /// Provides extension methods that enter a <see cref="ReaderWriterLockSlim"/> for the duration of a scope.
 /// </summary>
+/// <seealso href="/guides/scope-a-lock/"/>
 public static class ReaderWriterLockSlimExtensions
 {
     /// <summary>

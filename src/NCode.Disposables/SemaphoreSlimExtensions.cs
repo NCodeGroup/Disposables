@@ -6,6 +6,7 @@ namespace NCode.Disposables;
 /// <summary>
 /// Provides extension methods that acquire a <see cref="SemaphoreSlim"/> for the duration of a scope.
 /// </summary>
+/// <seealso href="/guides/scope-a-lock/"/>
 public static class SemaphoreSlimExtensions
 {
     /// <summary>

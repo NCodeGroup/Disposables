@@ -7,6 +7,7 @@ namespace NCode.Disposables;
 /// Provides factory methods for creating various <see cref="IAsyncDisposable"/> implementations,
 /// including empty disposables, adapters, aggregates, shared references, collections, and action-based disposables.
 /// </summary>
+/// <seealso href="/guides/run-code-on-dispose/"/>
 public static class AsyncDisposable
 {
     /// <summary>

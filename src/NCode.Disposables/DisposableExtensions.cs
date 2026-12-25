@@ -10,6 +10,7 @@ namespace NCode.Disposables;
 /// Provides extension methods for <see cref="IDisposable"/> instances and collections
 /// containing disposable items.
 /// </summary>
+/// <seealso href="/guides/dispose-many-resources/"/>
 [SuppressMessage(
     "Naming",
     "CA1708:Identifiers should differ by more than case",
