@@ -18,6 +18,7 @@ namespace NCode.Disposables;
 /// This is the synchronous version. For asynchronous disposal, use <see cref="AsyncSharedReference"/>.
 /// </para>
 /// </remarks>
+/// <seealso href="/guides/share-a-resource/"/>
 public static class SharedReference
 {
     private static void Dispose<T>(T value)

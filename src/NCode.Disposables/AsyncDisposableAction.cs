@@ -24,6 +24,7 @@ namespace NCode.Disposables;
 /// </remarks>
 /// <param name="action">The asynchronous delegate to invoke when <see cref="DisposeAsync"/> is called.</param>
 /// <exception cref="ArgumentNullException"><paramref name="action"/> is <see langword="null"/>.</exception>
+/// <seealso href="/guides/run-code-on-dispose/"/>
 public sealed class AsyncDisposableAction(Func<ValueTask> action)
     : IAsyncDisposable,
         IDisposalStatus

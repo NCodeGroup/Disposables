@@ -26,6 +26,7 @@ namespace NCode.Disposables;
 /// <see cref="Add"/> after the collection is disposed disposes the added item instead of storing it.
 /// </para>
 /// </remarks>
+/// <seealso href="/guides/dispose-many-resources/"/>
 public sealed class DisposableCollection : IDisposable, ICollection<IDisposable>, IDisposalStatus
 {
     private int _disposed;

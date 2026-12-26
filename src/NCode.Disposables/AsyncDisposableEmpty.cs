@@ -17,6 +17,7 @@ namespace NCode.Disposables;
 /// a shared instance rather than creating new instances.
 /// </para>
 /// </remarks>
+/// <seealso href="/guides/run-code-on-dispose/"/>
 public sealed class AsyncDisposableEmpty : IAsyncDisposable
 {
     /// <summary>

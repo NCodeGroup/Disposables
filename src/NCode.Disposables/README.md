@@ -69,7 +69,7 @@ second.Dispose(); // log: "connection closed"
 
 ## Learn more
 
-- [Documentation site](https://disposables.ncode.io/): a quick start, a picker for the type you need, a guide for each task and the API map
+- [Documentation site](https://disposables.ncode.io/): a quick start, a picker for the type you need, a guide for each task and the API reference
 - [README and samples](https://github.com/NCodeGroup/Disposables#readme): every type, with a tested sample for each
 - [API overview](https://github.com/NCodeGroup/Disposables#api-overview)
 - [Thread safety](https://github.com/NCodeGroup/Disposables#thread-safety)

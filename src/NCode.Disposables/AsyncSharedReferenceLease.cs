@@ -16,6 +16,7 @@ namespace NCode.Disposables;
 /// Initializes a new instance of the <see cref="AsyncSharedReferenceLease{T}"/> struct.
 /// </remarks>
 /// <param name="owner">The <see cref="AsyncSharedReferenceOwner{T}"/> instance that owns the shared reference.</param>
+/// <seealso href="/guides/share-a-resource/"/>
 public readonly struct AsyncSharedReferenceLease<T>(IAsyncSharedReferenceOwner<T> owner)
     : IAsyncDisposable
 {

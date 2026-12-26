@@ -4,7 +4,7 @@
 #requires -version 7
 <#
 .SYNOPSIS
-    The project's gate: the sample key check (build/Assert-SampleKeys.ps1, tested offline by build/Test-AssertSampleKeys.ps1), the README samples check (build/Assert-Markdown.ps1, tested offline by build/Test-AssertMarkdown.ps1) and the API map check (build/Assert-ApiMap.ps1, tested offline by build/Test-AssertApiMap.ps1), then the Definition of Done, build/dod.ps1, whose Format stage runs the CSharpier check (project-template ADR-0148, ADR-1000, ADR-1010).
+    The project's gate: the sample key check (build/Assert-SampleKeys.ps1, tested offline by build/Test-AssertSampleKeys.ps1), the README samples check (build/Assert-Markdown.ps1, tested offline by build/Test-AssertMarkdown.ps1), then the Definition of Done, build/dod.ps1, whose Format stage runs the CSharpier check (project-template ADR-0148, ADR-1000, ADR-1010).
 .DESCRIPTION
     build/dod.ps1 is template-owned and has no stage for the samples, so this script runs those checks before it, as
     project-template ADR-0117 says. -Fast and -Filter are passed on to build/dod.ps1.
@@ -30,13 +30,6 @@ try {
     ./build/Test-AssertMarkdown.ps1
     if ($LASTEXITCODE) { exit $LASTEXITCODE }
     ./build/Assert-Markdown.ps1
-    if ($LASTEXITCODE) { exit $LASTEXITCODE }
-    # The API map check's rules are tested offline first, so a rule broken in build/Assert-ApiMap.ps1 fails here
-    # instead of passing every map.
-    ./build/Test-AssertApiMap.ps1
-    if ($LASTEXITCODE) { exit $LASTEXITCODE }
-    # The API map on /reference/api-map/ lists every line of src/NCode.Disposables/PublicAPI.Shipped.txt once.
-    ./build/Assert-ApiMap.ps1
     if ($LASTEXITCODE) { exit $LASTEXITCODE }
     $dod = @{}
     if ($Fast) { $dod.Fast = $true }

@@ -19,6 +19,7 @@ namespace NCode.Disposables;
 /// <param name="action">The asynchronous action to run when the value is disposed.</param>
 /// <param name="state">The state value that is passed to <paramref name="action"/>.</param>
 /// <exception cref="ArgumentNullException"><paramref name="action"/> is <see langword="null"/>.</exception>
+/// <seealso href="/guides/run-code-on-dispose/"/>
 // ADR-1006: a value disposable is a non-idempotent struct that trades idempotency for zero allocation.
 public readonly struct AsyncValueDisposable<TState>(Func<TState, ValueTask> action, TState state)
     : IAsyncDisposable

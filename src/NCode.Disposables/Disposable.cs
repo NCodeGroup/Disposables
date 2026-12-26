@@ -18,6 +18,7 @@ namespace NCode.Disposables;
 /// is the factory that isn't idempotent: it invokes its action on every call.
 /// </para>
 /// </remarks>
+/// <seealso href="/guides/run-code-on-dispose/"/>
 public static class Disposable
 {
     /// <summary>

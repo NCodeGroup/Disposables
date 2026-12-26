@@ -29,17 +29,17 @@ A site generator for the guides is a Node.js project. Where its package manifest
 [NCodeGroup/docs](https://github.com/NCodeGroup/docs), and this repository holds the site's content and samples
 only.**
 
-1. The site has a landing page, a quick start, guides, concept pages and a hand-written API map at
-   `/reference/api-map/`, whose data `build/Assert-ApiMap.ps1` checks against `src/NCode.Disposables/PublicAPI.Shipped.txt`,
-   a picker at `/start/which-disposable/` and a behavior reference at `/reference/behavior/`, both drawn from
-   `docs/site/_components/data/disposables.json`, so the two cannot disagree. It has no generated API reference.
+1. The site has a landing page, a quick start, guides, concept pages, a picker at `/start/which-disposable/` and a
+   behavior reference at `/reference/behavior/`, both drawn from `docs/site/_components/data/disposables.json`, so the
+   two cannot disagree. Its API reference at `/reference/api/` is generated from the package's XML documentation
+   (NCodeGroup/docs ADR-1044).
 2. Every guide has a `## Pitfalls` section, which `requiredHeadings` in `site.config.json` requires.
 3. The toolchain repository holds everything that builds a site: the Starlight project, the theme, the plugins, the
    package manifest and its lockfile, and the reusable workflow that builds and publishes a library's site. Its
    `CONTRACT.md` defines what a library holds and what stops a build.
 4. This repository holds `docs/site/`: the pages, as `.mdx` files, `site.config.json`, and the drawings only this site
    has, with their data, in `_components/`, while the site bar, the navigation, the landing page's hero and badges, and
-   the API map component are the toolchain's (NCodeGroup/docs ADR-1026); an image, when a page needs one, goes in
+   the toolchain's components are the toolchain's (NCodeGroup/docs ADR-1026); an image, when a page needs one, goes in
    `_assets/`. The samples the pages show are compiled tests
    ([ADR-1010](1010-site-samples-are-compiled-tests-in-a-project-of-their-own-included-by-key-when-the-site-is-built.md)).
 5. This repository has no `package.json`, no lockfile, no Node.js code and no Astro or Starlight configuration. A page
@@ -75,12 +75,12 @@ only.**
 - `.github/workflows/docs.yml` calls the toolchain's reusable workflow at a pinned commit and builds the site on every
   pull request and push to the default branch. Publishing it is
   [ADR-1012](1012-the-documentation-site-is-published-to-github-pages-from-the-default-branch.md).
-- A change that ships a public member adds its entry to the API map, which the gate checks.
+- A change that ships a public type gives it a documentation comment, from which the generated API reference is built.
 - A change to a disposable's behavior changes its outcome in `disposables.json`.
 
 ## References
 
-- `docs/site/`, `.github/workflows/docs.yml`, `.github/workflows/release-provenance.yml`, `build/Assert-ApiMap.ps1`
+- `docs/site/`, `.github/workflows/docs.yml`, `.github/workflows/release-provenance.yml`
 - [NCodeGroup/docs](https://github.com/NCodeGroup/docs): the toolchain, its `README.md` and `CONTRACT.md`
 - [Project-template ADR-0020](project-template/0020-github-projects-are-scored-by-openssf-scorecard.md)
 - [OpenSSF Scorecard 5.6.0, `checks/evaluation/vulnerabilities.go`](https://github.com/ossf/scorecard/blob/v5.6.0/checks/evaluation/vulnerabilities.go)

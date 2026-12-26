@@ -24,6 +24,7 @@ namespace NCode.Disposables;
 /// </remarks>
 /// <param name="disposable">The underlying <see cref="IDisposable"/> instance to adapt.</param>
 /// <exception cref="ArgumentNullException"><paramref name="disposable"/> is <see langword="null"/>.</exception>
+/// <seealso href="/guides/bridge-sync-and-async/"/>
 public sealed class AsyncDisposableAdapter(IDisposable disposable)
     : IAsyncDisposable,
         IDisposalStatus

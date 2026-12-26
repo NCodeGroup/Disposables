@@ -20,6 +20,7 @@ namespace NCode.Disposables;
 /// <see langword="null"/> and a value assigned for the first time is disposed at once.
 /// </para>
 /// </remarks>
+/// <seealso href="/guides/hold-a-changing-resource/"/>
 public sealed class AsyncDisposableSingleAssignment : IAsyncDisposable, IDisposalStatus
 {
     /// <summary>

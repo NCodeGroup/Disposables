@@ -21,6 +21,7 @@ namespace NCode.Disposables;
 /// </remarks>
 /// <param name="value">The value to guard.</param>
 /// <exception cref="ArgumentNullException"><paramref name="value"/> is <see langword="null"/>.</exception>
+/// <seealso href="/guides/hand-on-ownership/"/>
 public sealed class AsyncDisposableGuard<T>(T value) : IAsyncDisposable, IDisposalStatus
     where T : IAsyncDisposable
 {

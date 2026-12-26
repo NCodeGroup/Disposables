@@ -6,6 +6,7 @@ namespace NCode.Disposables;
 /// <summary>
 /// Reports whether a disposable has been disposed.
 /// </summary>
+/// <seealso href="/concepts/disposal-status/"/>
 public interface IDisposalStatus
 {
     /// <summary>

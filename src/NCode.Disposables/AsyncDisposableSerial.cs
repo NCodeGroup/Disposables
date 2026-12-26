@@ -21,6 +21,7 @@ namespace NCode.Disposables;
 /// <see langword="null"/> and <see cref="SetDisposableAsync"/> disposes the value it is given.
 /// </para>
 /// </remarks>
+/// <seealso href="/guides/hold-a-changing-resource/"/>
 public sealed class AsyncDisposableSerial : IAsyncDisposable, IDisposalStatus
 {
     /// <summary>
